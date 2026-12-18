@@ -21,7 +21,7 @@
     "globals": "^17.14.0",
     "newman": "^6.2.3",
     "newman-reporter-htmlextra": "^1.20.4",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "wait-on": "^9.5.1"
   }
 }
