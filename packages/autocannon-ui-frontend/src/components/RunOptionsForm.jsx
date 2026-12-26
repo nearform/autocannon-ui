@@ -21,6 +21,7 @@ import Alert from '@mui/material/Alert'
 import { styled } from '@mui/material/styles'
 
 import ProgressBar from './ProgressBar'
+import readExecuteResponse from '../utils/readExecuteResponse.js'
 import logo from '../assets/autocannon-banner.png'
 
 const DEFAULT_OPTIONS = {
@@ -166,29 +167,9 @@ export default function RunOptionsForm(props) {
       },
       body: JSON.stringify(options)
     })
-    const reader = response.body
-      .pipeThrough(new TextDecoderStream())
-      .getReader()
-
-    let chunk
-    while ((chunk = await reader.read())) {
-      const { value, done } = chunk
-      if (done) {
-        break
-      }
-      if (!response.ok) {
-        const response = JSON.parse(value)
-        throw Error(response.message || response)
-      }
-
-      const [, type, payload] = /^(\w+):(.+)/.exec(value)
-      if (type === 'progress') {
-        setProgress(+payload)
-      } else {
-        setProgress(100)
-        return JSON.parse(payload)
-      }
-    }
+    const result = await readExecuteResponse(response, setProgress)
+    setProgress(100)
+    return result
   }
 
   function cancelTest() {

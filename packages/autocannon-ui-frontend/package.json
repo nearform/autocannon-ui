@@ -8,6 +8,7 @@
     "build": "vite build",
     "serve": "vite preview",
     "lint": "eslint .",
+    "test": "node --test src/utils/readExecuteResponse.test.js",
     "_test:qa": "playwright test test/**.test.js",
     "test:qa": "wait-on tcp:3000 && npm run _test:qa"
   },
