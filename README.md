@@ -31,7 +31,7 @@ For understanding the result, please see the `autocannon-compare` [documentation
 
 ## Getting started
 
-Requires Node.js 22.12.0 or newer.
+Requires Node.js 24.0.0 or newer.
 
 The easiest way to try this out is to run:
 
