@@ -2,6 +2,9 @@
   "name": "autocannon-ui",
   "version": "2.6.0",
   "description": "A Web user interface for autocannon",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "repository": "nearform/autocannon-ui",
   "type": "module",
   "bin": {
